@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dstm1jh65f35g"]
+
+[ext_resource type="Script" uid="uid://dwbxtlm8an53p" path="res://tile.gd" id="1_n3f48"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_yhqha"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n3f48"]
+albedo_color = Color(0.34117648, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vx4y2"]
+
+[node name="Tile" type="StaticBody3D" unique_id=1727749719]
+script = ExtResource("1_n3f48")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=936106967]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0)
+mesh = SubResource("BoxMesh_yhqha")
+surface_material_override/0 = SubResource("StandardMaterial3D_n3f48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1869160812]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+shape = SubResource("BoxShape3D_vx4y2")

@@ -1,63 +1,118 @@
 [gd_scene format=3 uid="uid://clajflrj7ekkf"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7dm0k"]
+[ext_resource type="PackedScene" uid="uid://b01jvgro6hqv5" path="res://wall.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dstm1jh65f35g" path="res://tile.tscn" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://1kuhxl6rayq2" path="res://character.gd" id="3_h2yge"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_ig7tw"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2yge"]
 
-[node name="Node3D" type="Node3D" unique_id=1367255052]
+[node name="Main" type="Node3D" unique_id=1367255052]
 
-[node name="Room" type="Node" parent="." unique_id=1733868642]
+[node name="Room" type="Node3D" parent="." unique_id=67434125]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Room" unique_id=61792928]
+[node name="Walls" type="Node3D" parent="Room" unique_id=359245647]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/StaticBody3D" unique_id=1747072001]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
-shape = SubResource("BoxShape3D_7dm0k")
+[node name="Wall1" parent="Room/Walls" unique_id=366756226 instance=ExtResource("1_0xm2m")]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/StaticBody3D" unique_id=1429740120]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
-mesh = SubResource("BoxMesh_ig7tw")
-
-[node name="StaticBody3D2" type="StaticBody3D" parent="Room" unique_id=1551024884]
+[node name="Wall2" parent="Room/Walls" unique_id=1574575240 instance=ExtResource("1_0xm2m")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 10, 10)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/StaticBody3D2" unique_id=476395817]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
-shape = SubResource("BoxShape3D_7dm0k")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/StaticBody3D2" unique_id=1622060319]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
-mesh = SubResource("BoxMesh_ig7tw")
-
-[node name="StaticBody3D3" type="StaticBody3D" parent="Room" unique_id=2123259285]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 10, 10, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/StaticBody3D3" unique_id=1622564547]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
-shape = SubResource("BoxShape3D_7dm0k")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/StaticBody3D3" unique_id=733770770]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
-mesh = SubResource("BoxMesh_ig7tw")
-
-[node name="StaticBody3D4" type="StaticBody3D" parent="Room" unique_id=1246502812]
+[node name="Wall3" parent="Room/Walls" unique_id=380868874 instance=ExtResource("1_0xm2m")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 10, -10)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/StaticBody3D4" unique_id=778514038]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
-shape = SubResource("BoxShape3D_7dm0k")
+[node name="Wall4" parent="Room/Walls" unique_id=2093513810 instance=ExtResource("1_0xm2m")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 10, 10, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/StaticBody3D4" unique_id=2133174424]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
-mesh = SubResource("BoxMesh_ig7tw")
-
-[node name="StaticBody3D5" type="StaticBody3D" parent="Room" unique_id=1225175089]
+[node name="Wall5" parent="Room/Walls" unique_id=1971711319 instance=ExtResource("1_0xm2m")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -10, 10, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Room/StaticBody3D5" unique_id=1347816756]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
-shape = SubResource("BoxShape3D_7dm0k")
+[node name="Tiles" type="Node3D" parent="Room" unique_id=1136777954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Room/StaticBody3D5" unique_id=2023810094]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
-mesh = SubResource("BoxMesh_ig7tw")
+[node name="Tile" parent="Room/Tiles" unique_id=2002605764 instance=ExtResource("2_h2yge")]
+
+[node name="Tile2" parent="Room/Tiles" unique_id=709353137 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="Tile3" parent="Room/Tiles" unique_id=1877256673 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Tile4" parent="Room/Tiles" unique_id=241801662 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
+[node name="Tile5" parent="Room/Tiles" unique_id=1472845395 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Tile6" parent="Room/Tiles" unique_id=1849273754 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="Tile7" parent="Room/Tiles" unique_id=896869302 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+
+[node name="Tile8" parent="Room/Tiles" unique_id=1802338405 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+
+[node name="Tile9" parent="Room/Tiles" unique_id=417960253 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+
+[node name="Tile10" parent="Room/Tiles" unique_id=1801395036 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+
+[node name="Tile11" parent="Room/Tiles" unique_id=618470256 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+
+[node name="Tile12" parent="Room/Tiles" unique_id=1521819134 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 8)
+
+[node name="Tile13" parent="Room/Tiles" unique_id=1570070161 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
+
+[node name="Tile14" parent="Room/Tiles" unique_id=890670367 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
+
+[node name="Tile15" parent="Room/Tiles" unique_id=1741655461 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+
+[node name="Tile16" parent="Room/Tiles" unique_id=12965349 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="Tile17" parent="Room/Tiles" unique_id=422860627 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="Tile18" parent="Room/Tiles" unique_id=1544322190 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+
+[node name="Tile19" parent="Room/Tiles" unique_id=489564079 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+
+[node name="Tile20" parent="Room/Tiles" unique_id=1249379911 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
+
+[node name="Tile21" parent="Room/Tiles" unique_id=1480210120 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
+[node name="Tile22" parent="Room/Tiles" unique_id=189078873 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+
+[node name="Tile23" parent="Room/Tiles" unique_id=1150899686 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
+
+[node name="Tile24" parent="Room/Tiles" unique_id=225396581 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+
+[node name="Tile25" parent="Room/Tiles" unique_id=1034346755 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
+
+[node name="Platforms" type="Node3D" parent="Room" unique_id=1018430061]
+
+[node name="Character" type="CharacterBody3D" parent="." unique_id=1361457425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+script = ExtResource("3_h2yge")
+
+[node name="Camera" type="Camera3D" parent="Character" unique_id=1548740615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Character" unique_id=1111865707]
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Character" unique_id=517117363]
