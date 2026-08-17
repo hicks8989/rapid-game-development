@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ba4gi2h0mpg87"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ut3sq"]
+size = Vector2(10, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0sbc1"]
+size = Vector3(10, 2, 1)
+
+[node name="Paddle" type="StaticBody2D" unique_id=399025166]
+position = Vector2(597, 507)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709056208]
+shape = SubResource("RectangleShape2D_ut3sq")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=993235824]
+mesh = SubResource("BoxMesh_0sbc1")

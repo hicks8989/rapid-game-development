@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://djgxlecj0lysi"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_uu6xs"]
+radius = 1.0
+height = 2.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r0du0"]
+radius = 1.0
+
+[node name="Ball" type="RigidBody2D" unique_id=2080700770]
+position = Vector2(583, 483)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=273188514]
+mesh = SubResource("SphereMesh_uu6xs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1689065523]
+shape = SubResource("CircleShape2D_r0du0")

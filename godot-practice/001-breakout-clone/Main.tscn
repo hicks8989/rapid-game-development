@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://7ej41etcb1d5"]
+
+[ext_resource type="PackedScene" uid="uid://ba4gi2h0mpg87" path="res://paddle.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://djgxlecj0lysi" path="res://ball.tscn" id="2_uu6xs"]
+
+[node name="Node2D" type="Node2D" unique_id=1082298972]
+
+[node name="Paddle" parent="." unique_id=399025166 instance=ExtResource("1_glv2v")]
+position = Vector2(659, 531)
+
+[node name="Ball" parent="." unique_id=2080700770 instance=ExtResource("2_uu6xs")]
+position = Vector2(659, 517)
